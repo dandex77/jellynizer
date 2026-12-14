@@ -189,9 +189,9 @@ where F: Fn(usize, usize, &PathBuf) {
          }
      }
  
-     if !dry_run {
+    if !dry_run {
         for (index, m) in moves.iter().enumerate() {
-            on_progress(index + 1, moves.len(), &m.source);
+            on_progress(index, moves.len(), &m.source);
             match operation {
                 Operation::Move => {
                     info!("Executing move: {:?} -> {:?}", m.source, m.destination);
@@ -229,6 +229,7 @@ where F: Fn(usize, usize, &PathBuf) {
                     }
                 }
             }
+            on_progress(index + 1, moves.len(), &m.source);
             thread::sleep(Duration::from_millis(500));
         }
     }
@@ -299,5 +300,50 @@ pub fn calculate_destination(file: &MediaFile, destination_map: &std::collection
             Some((dest_dir.join(file_name), base_dir.clone()))
         }
         MediaType::Unknown => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::RefCell;
+    use std::collections::HashMap;
+    use tempfile::tempdir;
+
+    #[test]
+    fn move_reports_progress_before_and_after_completion() {
+        let dir = tempdir().unwrap();
+        let source_path = dir.path().join("Inception.2010.mkv");
+        fs::write(&source_path, b"video").unwrap();
+
+        let mut media_file = MediaFile::new(source_path.clone(), MediaType::Movie);
+        media_file.title = Some("Inception".to_string());
+        media_file.year = Some(2010);
+
+        let movies_dir = dir.path().join("movies");
+        let mut destination_map = HashMap::new();
+        destination_map.insert("movies".to_string(), movies_dir.clone());
+
+        let events = RefCell::new(Vec::new());
+        let moves = organize_files(
+            &[media_file],
+            &destination_map,
+            Operation::Move,
+            false,
+            |current, total, path| {
+                events.borrow_mut().push((current, total, path.exists()));
+            },
+        );
+
+        assert_eq!(moves.len(), 1);
+        assert!(!source_path.exists());
+        assert!(moves[0].destination.exists());
+        assert_eq!(
+            events.into_inner(),
+            vec![
+                (0, 1, true),
+                (1, 1, false),
+            ]
+        );
     }
 }

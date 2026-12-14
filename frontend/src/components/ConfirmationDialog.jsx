@@ -16,17 +16,17 @@ const ConfirmationDialog = ({ isOpen, title, message, onConfirm, onCancel }) => 
       />
       
       {/* Dialog Card */}
-      <div className="relative w-full max-w-md glass-card border border-white/10 shadow-2xl rounded-3xl overflow-hidden animate-in zoom-in-95 fade-in duration-300">
+      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto glass-card border border-white/10 shadow-2xl rounded-3xl animate-in zoom-in-95 fade-in duration-300">
         {/* Accent Glow */}
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/20 blur-[60px] pointer-events-none" />
         
-        <div className="p-8">
+        <div className="p-6 sm:p-8">
           <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-amber-500/10 rounded-full flex items-center justify-center mb-4 text-3xl">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-amber-500/10 rounded-full flex items-center justify-center mb-4 text-2xl sm:text-3xl">
               ⚠️
             </div>
-            <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
-            <p className="text-gray-400 leading-relaxed mb-8">
+            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">{title}</h3>
+            <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-6 sm:mb-8 break-words">
               {message}
             </p>
           </div>

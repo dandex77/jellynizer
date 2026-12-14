@@ -32,18 +32,18 @@ const PreviewGroup = ({
   return (
     <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
       {/* Title Header */}
-      <div className="flex items-center justify-between px-6 py-4 bg-white/5 border-b border-white/5">
+      <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-white/5 border-b border-white/5">
         <div 
-          className="flex items-center gap-3 cursor-pointer group/title"
+          className="flex items-start sm:items-center gap-2 sm:gap-3 cursor-pointer group/title min-w-0 flex-1"
           onClick={() => onToggleExpand(title)}
         >
-          <span className="text-purple-500 group-hover/title:text-purple-400 transition-colors">
+          <span className="text-purple-500 group-hover/title:text-purple-400 transition-colors shrink-0 mt-0.5 sm:mt-0">
             {isExpanded ? '▾' : '▸'}
           </span>
-          <h3 className="text-lg font-semibold text-purple-300">{title}</h3>
+          <h3 className="text-base sm:text-lg font-semibold text-purple-300 break-words min-w-0">{title}</h3>
         </div>
         
-        <div className="flex items-center gap-3">
+        <label className="flex items-center gap-2 sm:gap-3 shrink-0 cursor-pointer">
           <input 
             type="checkbox"
             checked={isGroupSelected}
@@ -51,12 +51,15 @@ const PreviewGroup = ({
             className="w-4 h-4 rounded border-white/10 bg-white/5 text-purple-500 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer"
             disabled={isProcessing}
           />
-          <span className="text-xs text-gray-500 font-medium uppercase tracking-wider">Select Group</span>
-        </div>
+          <span className="text-[11px] sm:text-xs text-gray-400 font-medium uppercase tracking-wider whitespace-nowrap">
+            <span className="hidden sm:inline">Select Group</span>
+            <span className="sm:hidden">Select</span>
+          </span>
+        </label>
       </div>
 
       {isExpanded && (
-        <div className="p-6 space-y-6">
+        <div className="p-3 sm:p-6 space-y-4 sm:space-y-6">
           {Object.entries(seasons).map(([seasonName, moves]) => {
             const seasonGroupKey = `${title}-${seasonName}`;
             return (

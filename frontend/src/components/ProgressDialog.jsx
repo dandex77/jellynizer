@@ -10,15 +10,15 @@ const ProgressDialog = ({ isOpen, title, message, progress }) => {
   const progressPercentage = total > 0 ? Math.round((current / total) * 100) : 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-      <div className="glass-card w-full max-w-md overflow-hidden border border-white/10 shadow-2xl animate-in zoom-in-95 duration-200">
-        <div className="p-8 text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-500/20 mb-6">
-            <span className="text-3xl animate-pulse">⏳</span>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
+      <div className="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto border border-white/10 shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="p-6 sm:p-8 text-center">
+          <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-purple-500/20 mb-4 sm:mb-6">
+            <span className="text-2xl sm:text-3xl animate-pulse">⏳</span>
           </div>
           
-          <h2 className="text-2xl font-bold text-white mb-2">{title}</h2>
-          <p className="text-gray-400 mb-8">{message}</p>
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">{title}</h2>
+          <p className="text-sm sm:text-base text-gray-400 mb-6 sm:mb-8">{message}</p>
 
           <div className="space-y-4">
             <div className="flex justify-between text-sm font-mono text-purple-400">
@@ -33,7 +33,7 @@ const ProgressDialog = ({ isOpen, title, message, progress }) => {
               />
             </div>
 
-            <p className="text-xs text-gray-500 truncate font-mono mt-4 px-2">
+            <p className="text-xs text-gray-400 break-all font-mono mt-4 px-1 leading-relaxed">
               {current_file || 'Initializing...'}
             </p>
           </div>

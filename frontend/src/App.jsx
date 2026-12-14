@@ -140,7 +140,12 @@ function App() {
         setError(null)
         setIsProcessing(true)
         setIsOrganizing(true)
-        setOrganizeProgress(prev => ({ ...prev, status: 'Running' }))
+        setOrganizeProgress({
+          status: 'Running',
+          current: 0,
+          total: selectedPaths.size,
+          current_file: null
+        })
         
         // 1. Start the process
         const response = await axios.post(`${API_BASE}/execute`, {
@@ -212,8 +217,8 @@ function App() {
    }, [])
 
   return (
-    <div className="min-h-screen pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+    <div className="min-h-screen pb-16 sm:pb-20 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-12">
          <Header 
            isScanning={isScanning} 
            isProcessing={isProcessing} 
@@ -223,9 +228,9 @@ function App() {
          />
  
          {error && (
-          <div className="glass-card border-red-500/50 text-red-400 px-6 py-4 rounded-2xl mb-12 flex items-center gap-4 animate-in fade-in slide-in-from-top-4">
-            <span className="text-2xl">⚠️</span>
-            <p className="font-semibold text-lg">{error}</p>
+          <div className="glass-card border-red-500/50 text-red-400 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl mb-8 sm:mb-12 flex items-start sm:items-center gap-3 sm:gap-4 animate-in fade-in slide-in-from-top-4">
+            <span className="text-xl sm:text-2xl shrink-0">⚠️</span>
+            <p className="font-semibold text-sm sm:text-lg break-words min-w-0">{error}</p>
           </div>
         )}
 

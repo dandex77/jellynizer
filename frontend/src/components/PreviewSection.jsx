@@ -79,25 +79,25 @@ const PreviewSection = ({
 
   return (
     <>
-      <div className="mb-16 glass-card overflow-hidden relative">
+      <div className="mb-10 sm:mb-16 glass-card overflow-hidden relative">
         {/* Subtle accent glow */}
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-purple-500/10 blur-[100px] pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-violet-500/10 blur-[100px] pointer-events-none" />
         
-        <div className="relative flex flex-col lg:flex-row justify-between items-center gap-8 p-8">
-          <div className="text-center lg:text-left">
-            <h2 className="text-3xl font-bold text-white flex items-center gap-3 justify-center lg:justify-start">
+        <div className="relative flex flex-col lg:flex-row justify-between items-center gap-6 sm:gap-8 p-4 sm:p-8">
+          <div className="text-center lg:text-left w-full lg:w-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2 sm:gap-3 justify-center lg:justify-start">
               <span className="text-purple-400 animate-pulse">✨</span> Proposed Changes
             </h2>
-            <p className="text-gray-400 text-base mt-2">
+            <p className="text-gray-400 text-sm sm:text-base mt-2">
               Review the reorganization plan before applying.
             </p>
 
-            <div className="mt-6 flex items-center gap-2 justify-center lg:justify-start">
-              <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
+            <div className="mt-5 sm:mt-6 flex items-center gap-2 justify-center lg:justify-start">
+              <div className="grid grid-cols-3 sm:flex bg-white/5 p-1 rounded-xl border border-white/10 w-full sm:w-auto">
                 <button
                   onClick={() => setFilter('all')}
-                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                     filter === 'all' 
                     ? 'bg-purple-600 text-white shadow-lg' 
                     : 'text-gray-400 hover:text-gray-200'
@@ -107,7 +107,7 @@ const PreviewSection = ({
                 </button>
                 <button
                   onClick={() => setFilter('movies')}
-                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                     filter === 'movies' 
                     ? 'bg-purple-600 text-white shadow-lg' 
                     : 'text-gray-400 hover:text-gray-200'
@@ -117,7 +117,7 @@ const PreviewSection = ({
                 </button>
                 <button
                   onClick={() => setFilter('shows')}
-                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                     filter === 'shows' 
                     ? 'bg-purple-600 text-white shadow-lg' 
                     : 'text-gray-400 hover:text-gray-200'
@@ -128,7 +128,7 @@ const PreviewSection = ({
               </div>
             </div>
           </div>
-          <div className="w-full lg:w-auto flex flex-col items-center lg:items-end gap-6">
+          <div className="w-full lg:w-auto flex flex-col items-center lg:items-end gap-4 sm:gap-6">
             <div className="w-full lg:w-auto">
               {showProgress ? (
                 <div className="space-y-3 w-full lg:w-64">
@@ -142,7 +142,7 @@ const PreviewSection = ({
                       style={{ width: `${progressPercentage}%` }}
                     />
                   </div>
-                  <p className="text-[10px] text-gray-500 truncate font-mono">
+                  <p className="text-[11px] text-gray-400 break-all font-mono">
                     {organizeProgress.current_file || 'Processing...'}
                   </p>
                 </div>
@@ -150,7 +150,7 @@ const PreviewSection = ({
                 <button
                   onClick={() => setIsDialogOpen(true)}
                   disabled={isProcessing || selectedPaths.size === 0}
-                  className={`btn-primary-purple w-full lg:w-auto min-w-[200px] ${
+                  className={`btn-primary-purple w-full lg:w-auto sm:min-w-[200px] ${
                     isProcessing || selectedPaths.size === 0 ? 'opacity-50 cursor-not-allowed' : ''
                   }`}
                 >
@@ -179,8 +179,8 @@ const PreviewSection = ({
           </div>
         </div>
 
-        <div className="relative px-8 pb-8 space-y-4">
-          <div className="space-y-6">
+        <div className="relative px-3 sm:px-8 pb-6 sm:pb-8 space-y-4">
+          <div className="space-y-4 sm:space-y-6">
             {groupedMoves.map((group) => {
               const groupPaths = filteredMoves
                 .filter(m => m.title === group.title)

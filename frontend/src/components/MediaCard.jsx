@@ -39,8 +39,8 @@ const MediaCard = ({ file, onCategorize }) => {
   }
   
   return (
-    <div className="glass-card p-5 hover:border-purple-500/40 hover:shadow-purple-500/10 cursor-default group transition-all duration-300">
-      <div className="flex justify-between items-start mb-4">
+    <div className="glass-card p-4 sm:p-5 hover:border-purple-500/40 hover:shadow-purple-500/10 cursor-default group transition-all duration-300 min-w-0">
+      <div className="flex justify-between items-start mb-3 sm:mb-4">
         <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider ${
           isMovie ? 'bg-purple-500/20 text-purple-400' : isUnknown ? 'bg-gray-500/20 text-gray-300' : 'bg-blue-500/20 text-blue-400'
         }`}>
@@ -51,12 +51,12 @@ const MediaCard = ({ file, onCategorize }) => {
         </div>
       </div>
       
-      <h3 className="text-lg font-bold mb-2 text-gray-100 leading-tight truncate group-hover:text-purple-300 transition-colors" title={file.title}>
+      <h3 className="text-base sm:text-lg font-bold mb-2 text-gray-100 leading-snug break-words group-hover:text-purple-300 transition-colors" title={file.title}>
         {file.title || 'Unknown Title'}
       </h3>
       
        <div className="space-y-3 text-sm text-gray-400">
-         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
            <div className="flex items-center gap-2">
              <span className="text-xs opacity-50">📅</span>
              <span className="font-medium">{file.year || 'N/A'}</span>
@@ -69,11 +69,11 @@ const MediaCard = ({ file, onCategorize }) => {
            </div>
 
            {file.identifiers && Object.keys(file.identifiers).length > 0 && (
-             <div className="flex flex-wrap gap-1 ml-2">
+             <div className="flex flex-wrap gap-1">
                {Object.entries(file.identifiers).map(([provider, id]) => (
                  <span 
                    key={provider} 
-                   className="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400/80 border border-purple-500/20 font-mono"
+                   className="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400/80 border border-purple-500/20 font-mono break-all"
                  >
                    {provider.toUpperCase()}: {id}
                  </span>
@@ -82,9 +82,9 @@ const MediaCard = ({ file, onCategorize }) => {
            )}
          </div>
          
-         <div className="flex items-start gap-2 pt-1">
-          <span className="text-xs opacity-50">📂</span>
-          <p className="truncate text-xs opacity-50 font-mono leading-relaxed break-all">{file.path}</p>
+         <div className="flex items-start gap-2 pt-1 min-w-0">
+          <span className="text-xs opacity-50 shrink-0 mt-0.5">📂</span>
+          <p className="text-xs opacity-60 font-mono leading-relaxed break-all min-w-0" title={file.path}>{file.path}</p>
         </div>
       </div>
 
@@ -99,17 +99,17 @@ const MediaCard = ({ file, onCategorize }) => {
       )}
 
       {isCategorizing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
           <form
             role="dialog"
             aria-modal="true"
             aria-labelledby="categorize-title"
             onSubmit={submitCategorization}
-            className="glass-card w-full max-w-lg space-y-5 rounded-2xl p-6"
+            className="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto space-y-5 rounded-2xl p-5 sm:p-6"
           >
             <div>
               <h2 id="categorize-title" className="text-xl font-bold text-white">Categorize file</h2>
-              <p className="mt-1 truncate text-sm text-gray-400" title={file.path}>{file.path}</p>
+              <p className="mt-1 break-all font-mono text-xs sm:text-sm text-gray-400" title={file.path}>{file.path}</p>
             </div>
 
             <fieldset>

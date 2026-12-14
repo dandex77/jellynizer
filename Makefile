@@ -1,6 +1,6 @@
 # Jellynizer Makefile
 
-.PHONY: help run frontend-dev build test docker-build docker-run docker-up docker-down clean
+.PHONY: help run frontend-dev build test podman-build podman-up podman-down clean
 
 help: ## Display this help screen
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; ${NF}==1 {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}    '
@@ -17,14 +17,14 @@ build: ## Build the Rust backend in release mode
 test: ## Run all backend tests
 	cargo test
 
-docker-build: ## Build the Docker image
-	docker build -t jellynizer:latest . --no-cache
+podman-build: ## Build the container image with Podman
+	podman build -t jellynizer:latest . --no-cache
 
-docker-up: ## Run the project with Docker Compose
-	docker-compose up -d
+podman-up: ## Run the project with Podman Compose
+	podman compose up -d
 
-docker-down: ## Stop and remove the Docker Compose containers
-	docker-compose down
+podman-down: ## Stop and remove the Podman Compose containers
+	podman compose down
 
 clean: ## Clean build artifacts
 	cargo clean
